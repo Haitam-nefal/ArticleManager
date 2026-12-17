@@ -1,0 +1,136 @@
+-- =====================================
+-- Gestion des articles (CRUD) :
+-- =====================================
+-- Ajouter un nouvelle article :
+INSERT INTO
+    articles (
+        reference,
+        nom,
+        description,
+        prix,
+        quantite,
+        categorie_id
+    )
+VALUES
+    (
+        "REF-021",
+        "Souri sans fil",
+        "Souri nadya",
+        2899,
+        22,
+        2
+    );
+
+-- Consulter Les informations d'un article par son identifiant :
+SELECT
+    *
+FROM
+    articles
+WHERE
+    id = 2;
+
+-- Modifier les informations, le prix, la quantité ou la catégorie d'un article.
+UPDATE
+FROM
+    articles
+set
+    nom = "SSD Interne Crucial P3",
+    prix = 980,
+    quantite = 22
+WHERE
+    id = 20
+    -- Supprimer un article à partir de son identifiant :
+DELETE FROM articles
+WHERE
+    id = 19;
+
+-- =====================================
+-- Requêtes de consultation des données :
+-- =====================================
+-- Afficher tous les articles avec le nom de leur catégorie :
+SELECT
+    a.nom,
+    a.prix,
+    c.nom
+FROM
+    articles AS a
+    INNER JOIN categories AS c ON a.categorie_id = c.id;
+
+-- Afficher les articles appartenant à une catégorie donnée.
+SELECT
+    *
+from
+    articles
+WHERE
+    categorie_id = (
+        SELECT
+            id
+        FROM
+            categories
+        WHERE
+            nom = "Inform"
+    );
+
+-- Afficher les articles dont le prix est compris entre 100 et 500 DH.
+SELECT
+    *
+FROM
+    articles
+WHERE
+    prix BETWEEN 100 AND 500;
+
+-- Afficher les articles en rupture de stock.
+SELECT
+    *
+FROM
+    articles
+WHERE
+    quantite <= 0;
+
+-- Afficher les articles dont le nom contient un mot-clé donné
+SELECT
+    *
+FROM
+    articles
+WHERE
+    nom LIKE '%SSD%';
+
+-- Afficher les 5 articles les plus chers par ordre décroissant :
+SELECT
+    *
+FROM
+    articles
+ORDER BY
+    prix DESC
+LIMIT
+    5;
+
+-- Afficher le nombre total d'articles pour chaque catégorie, y compris les catégories vides
+SELECT
+    categorie_id,
+    COUNT(id)
+FROM
+    articles
+GROUP BY
+    categorie_id;
+
+-- Afficher le prix moyen des articles pour chaque catégorie.
+SELECT
+    categorie_id,
+    AVG(prix) AS Prix - Moyenne
+FROM
+    articles
+GROUP BY
+    categorie_id;
+
+-- Afficher la valeur totale du stock pour chaque catégorie (prix unitaire multiplié par la quantité).
+SELECT
+    categorie_id,
+    SUM(prix * quantite) AS ValeurTotal
+FROM
+    articles
+GROUP BY
+    categorie_id;
+
+-- Afficher les catégories contenant plus de 3 articles.
+
