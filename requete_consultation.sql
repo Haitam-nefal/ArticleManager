@@ -61,12 +61,15 @@ LIMIT
 
 -- Afficher le nombre total d'articles pour chaque catégorie, y compris les catégories vides
 SELECT
-    categorie_id,
-    COUNT(id)
+    c.id,
+    c.nom,
+    COUNT(a.id) AS Nombre_Articles
 FROM
-    articles
+    categories c
+    LEFT JOIN articles a ON c.id = a.categorie_id
 GROUP BY
-    categorie_id;
+    c.id,
+    c.nom;
 
 -- Afficher le prix moyen des articles pour chaque catégorie.
 SELECT
@@ -87,4 +90,15 @@ GROUP BY
     categorie_id;
 
 -- Afficher les catégories contenant plus de 3 articles.
-
+SELECT
+    c.id,
+    c.nom,
+    COUNT(a.id) AS Nombre_Articles
+FROM
+    categories c
+    INNER JOIN articles a ON c.id = a.categorie_id
+GROUP BY
+    c.id,
+    c.nom
+HAVING
+    COUNT(a.id) > 3;
