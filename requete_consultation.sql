@@ -65,40 +65,40 @@ SELECT
     c.nom,
     COUNT(a.id) AS Nombre_Articles
 FROM
-    categories c
-    LEFT JOIN articles a ON c.id = a.categorie_id
+    categories AS c
+    LEFT JOIN articles AS a ON c.id = a.categorie_id
 GROUP BY
     c.id,
     c.nom;
 
 -- Afficher le prix moyen des articles pour chaque catégorie.
 SELECT
-    categorie_id,
-    AVG(prix) AS Prix - Moyenne
+    c.nom,
+    AVG(a.prix) AS moyeeen_prix
 FROM
-    articles
+    categories AS c
+    INNER JOIN articles AS a - > ON c.id = a.categorie_id
 GROUP BY
-    categorie_id;
+    c.nom;
 
 -- Afficher la valeur totale du stock pour chaque catégorie (prix unitaire multiplié par la quantité).
 SELECT
-    categorie_id,
-    SUM(prix * quantite) AS ValeurTotal
+    c.nom,
+    SUM(a.prix * a.quantite)
 FROM
-    articles
+    categories AS c
+    INNER JOIN articles AS a - > ON c.id = a.categorie_id
 GROUP BY
-    categorie_id;
+    c.nom;
 
 -- Afficher les catégories contenant plus de 3 articles.
 SELECT
-    c.id,
     c.nom,
-    COUNT(a.id) AS Nombre_Articles
+    count(a.id) AS count_articles
 FROM
-    categories c
-    INNER JOIN articles a ON c.id = a.categorie_id
+    categories AS c
+    INNER JOIN articles AS a - > ON c.id = a.categorie_id
 GROUP BY
-    c.id,
     c.nom
 HAVING
-    COUNT(a.id) > 3;
+    count_articles > 3;
